@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WPXtdFt7t9/WDgVKJLeDk4zXae1SbtY3KmaxUFGRn/g=' 'sha256-hdI2FsrlXADoe+vFe8yVMK27kF7I5mQcAOStbmASEE8=' 'sha256-+yXoJVG4nBn5MAJTZfNB6Ty2hd+qYdkIfHo82pQJYv8='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://iluztar.com; media-src 'self' blob: https://iluztar.com; connect-src 'self' https://iluztar.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ILUZTAR - Motion Graphic</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WPXtdFt7t9/WDgVKJLeDk4zXae1SbtY3KmaxUFGRn/g=' 'sha256-hdI2FsrlXADoe+vFe8yVMK27kF7I5mQcAOStbmASEE8=' 'sha256-vGwGLkGJAB+JHCEeohkCLk79BOxcA/UsZYGIhwVmSz0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://iluztar.com; media-src 'self' blob: https://iluztar.com; connect-src 'self' https://iluztar.com; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ILUZTAR - Motion Graphic</title>
 <meta name="description" content="Company profile digital ILUZTAR Studio berbasis motion graphic interaktif. Dibuat oleh artist ILUZTAR untuk skripsi “Pengembangan Company Profile Digital Studio Kreatif ILUZTAR dengan Menggunakan Motion Graphic sebagai Media Promosi”, dikonversi dari video motion menjadi website dengan bantuan Claude AI (Opus 5.5).">
 <meta property="og:title" content="ILUZTAR - Motion Graphic">
 <meta property="og:description" content="Company profile digital ILUZTAR Studio berbasis motion graphic interaktif. Dibuat oleh artist ILUZTAR untuk skripsi “Pengembangan Company Profile Digital Studio Kreatif ILUZTAR dengan Menggunakan Motion Graphic sebagai Media Promosi”, dikonversi dari video motion menjadi website dengan bantuan Claude AI (Opus 5.5).">
@@ -2199,11 +2199,15 @@ body.playing.ui-idle .ilz-kursor{opacity:0!important}
   const UK = 24, HX = 1245 / 2900 * UK, HY = 755 / 2900 * UK;
   const el = document.createElement('div'); el.className = 'ilz-kursor'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = '<svg viewBox="550 550 2900 2900"><g class="a"><path d="M2597.5 819.1 1269 1002.75c-66.87 10.92-129.84 43.94-177.63 91.88-47.95 47.92-80.35 111.08-91.28 177.99L815.13 2617.09c-13.315 142.852 89.42 228.213 180.21 319.27l685.02-687.55c84.49-100.39 95.23-253.01 30.27-366.29-135.4-178.02-281.19-349.01-420.85-524.12-39.29-42.36 26.61-104.55 66.19-63.67 181.89 140.81 351.8 298.85 541.11 428.97 112.87 56.32 259.08 39.22 354.05-44.48l684.98-684c-143.23-186.86-289.49-179.68-338.61-176.12Z"/></g><g class="b"><path d="M1402.5 3180.9L2731 2997.25c66.87-10.92 129.84-43.94 177.63-91.88 47.95-47.92 80.35-111.08 91.28-177.99l184.96-1344.47c13.315-142.852-89.42-228.213-180.21-319.27l-685.02 687.55c-84.49 100.39-95.23 253.01-30.27 366.29 135.4 178.02 281.19 349.01 420.85 524.12 39.29 42.36-26.61 104.55-66.19 63.67-181.89-140.81-351.8-298.85-541.11-428.97-112.87-56.32-259.08-39.22-354.05 44.48l-684.98 684c143.23 186.86 289.49 179.68 338.61 176.12Z"/></g></svg>';
-  document.body.appendChild(el); document.documentElement.classList.add('ilz-kursor-aktif');
+  document.body.appendChild(el); const akar = document.documentElement;
   const TAUT = 'a[href],button:not(:disabled),label,[role=button],[data-act],.pscene,summary';
   let x = -100, y = -100, j = 0, akhir = null; const simpan = new WeakMap();
   const tulis = () => { j = 0; el.style.transform = 'translate3d(' + (x - HX) + 'px,' + (y - HY) + 'px,0)'; };
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; if (!j) j = requestAnimationFrame(tulis); el.classList.add('is-tampil'); }, { passive: true });
+  // 16 Des 2026: kursor asli disembunyikan hanya setelah mouse menggerakkan kursor custom; pena/sentuh → kursor default.
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') { akar.classList.remove('ilz-kursor-aktif'); el.classList.remove('is-tampil'); return; }
+    x = e.clientX; y = e.clientY; if (!j) j = requestAnimationFrame(tulis); el.classList.add('is-tampil'); akar.classList.add('ilz-kursor-aktif');
+  }, { passive: true });
   document.addEventListener('pointerover', e => {
     const t = e.target; if (!t || t === akhir || t.nodeType !== 1) return; akhir = t;
     let k = simpan.get(t); if (k === undefined) { k = !!t.closest(TAUT); simpan.set(t, k); }
